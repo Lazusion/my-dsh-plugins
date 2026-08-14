@@ -188,18 +188,45 @@ dsh plugin --profile web add cordis
 
 ---
 
-## 🚀 一键重启（Windows）
+## 🚀 一键启动 / 重启（Windows 双击脚本）
 
-装完插件不用 Ctrl+C，用仓库同款脚本逻辑：
+装完插件不用 Ctrl+C。把下面两个 `.bat` 放桌面双击即用（`node.exe` 与 `bin.js` 路径按本机实际调整）：
+
+**启动DSH.bat** —— 已在运行则只开浏览器；未运行则隐藏窗口启动 + 自动开浏览器：
 
 ```bat
-:: 重启DSH.bat —— 杀掉 3080 → 隐藏窗口重启 → 自动开浏览器
-for /f "tokens=5" %%a in ('netstat -ano ^| findstr "127.0.0.1:3080" ^| findstr "LISTENING"') do taskkill /F /PID %%a >nul 2>&1
-timeout /t 3 /nobreak >nul
-powershell -NoProfile -Command "Start-Process -FilePath '<node.exe路径>' -ArgumentList '<dsh bin.js路径>','web' -WindowStyle Hidden"
+@echo off
+set "DSH_HOME=D:\.dsh"
+netstat -ano | findstr "127.0.0.1:3080" | findstr "LISTENING" >nul 2>&1
+if %errorlevel%==0 (
+    echo [DSH] Already running, opening browser...
+    start "" http://127.0.0.1:3080
+    timeout /t 2 >nul
+    exit /b
+)
+echo [DSH] Starting dsh web (hidden window)...
+powershell -NoProfile -Command "Start-Process -FilePath 'C:\Program Files\nodejs\node.exe' -ArgumentList 'D:\npm-global\node_modules\@deepseek-ai\dsh\lib\bin.js','web' -WindowStyle Hidden"
 timeout /t 6 /nobreak >nul
 start "" http://127.0.0.1:3080
 ```
+
+**重启DSH.bat** —— 杀掉 3080 监听进程 → 隐藏窗口重启 → 自动开浏览器：
+
+```bat
+@echo off
+set "DSH_HOME=D:\.dsh"
+echo [DSH] Stopping current dsh web...
+for /f "tokens=5" %%a in ('netstat -ano ^| findstr "127.0.0.1:3080" ^| findstr "LISTENING"') do (
+    taskkill /F /PID %%a >nul 2>&1
+)
+timeout /t 3 /nobreak >nul
+echo [DSH] Restarting dsh web (hidden window)...
+powershell -NoProfile -Command "Start-Process -FilePath 'C:\Program Files\nodejs\node.exe' -ArgumentList 'D:\npm-global\node_modules\@deepseek-ai\dsh\lib\bin.js','web' -WindowStyle Hidden"
+timeout /t 6 /nobreak >nul
+start "" http://127.0.0.1:3080
+```
+
+> 要点：① `DSH_HOME` 显式设置，保证双击运行（非终端环境）也走正确主目录；② `for /f tokens=5` 取的是 `netstat -ano` 行的第 5 列（PID），已实测验证；③ 重启脚本在「未运行」时等同启动，不会出错；④ `taskkill /F` 立即结束，3 秒等待足够端口释放。
 
 ---
 
