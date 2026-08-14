@@ -1,0 +1,20 @@
+# 参考配置：~/.dsh/profiles/web/pnpm-workspace.yaml
+# 说明：git 来源插件带构建脚本（prepare）时，pnpm 默认拦截，需在 allowBuilds 放行。
+
+packages:
+  - .
+
+nodeLinker: hoisted
+autoInstallPeers: false
+
+# git 插件：键必须是 pnpm 报错里打印的精确 <name>@<tarball-url>（** 通配符不被接受）；
+# 普通 registry 包：直接 `包名: true`。
+allowBuilds:
+  "@dsh-contrib/dsh-lark-channel@https://codeload.github.com/Roy-oss1/dsh-lark/tar.gz/<commit>": true
+  protobufjs: true
+
+# 供应链策略：官方 rc 包发布 24 小时内会被 minimumReleaseAge 拦截；
+# 如遇 ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION，把报错列出的包名加进来（示例）：
+minimumReleaseAgeExclude:
+  - '@deepseek-ai/cosmokit@1.8.2'
+  - '@deepseek-ai/schemastery@3.18.1'
