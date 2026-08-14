@@ -1,0 +1,31 @@
+# 参考配置：手动注册插件 + 禁用冲突条目
+# 位置：~/.dsh/profiles/web/cordis.patch.yml
+# 说明：bundle 插件由 `dsh plugin add` 自动进 dsh.profile.bundles，无需写这里；
+#       这里只放「纯客户端插件手动 insert」和「id 级禁用/覆盖」。
+
+# ① 纯客户端插件（只有 dsh.client、无 dsh.bundle），装完依赖后必须手动 insert：
+- insert:
+    - id: dsh-memory-evolve
+      name: dsh-memory-evolve
+    - id: '@dsh-community/dsh-paste-input'
+      name: '@dsh-community/dsh-paste-input'
+    - id: '@dsh-external/dsh-input-history'
+      name: '@dsh-external/dsh-input-history'
+    - id: '@dsh-external/dsh-ui-progress'
+      name: '@dsh-external/dsh-ui-progress'
+    - id: '@dsh-external/dsh-ui-whale'
+      name: '@dsh-external/dsh-ui-whale'
+
+# ② 原生挂载插件（git clone + 链接宿主依赖后，用文件路径注册；
+#    Windows 必须 file:/// 前缀，裸盘符路径会被 ESM loader 当协议拒绝）：
+- insert:
+    - id: dsh-vision
+      name: 'file:///C:/Users/<你的用户名>/.dsh/plugins/dsh-vision/lib/index.js'
+      config:
+        baseURL: https://open.bigmodel.cn/api/paas/v4   # 默认智谱，可换百炼/火山/Ollama
+        apiKey: '你的视觉模型 API key'                   # 留空则读 VISION_API_KEY 环境变量
+        model: glm-4.6v-flash                          # 免费档；429 自动降级
+
+# ③ id 级禁用（例：dsh-web-ui-all 自带宠物与 whale-girl 抢 pet 服务时）：
+- id: pet
+  disabled: true
