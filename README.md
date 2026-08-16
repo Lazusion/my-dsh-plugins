@@ -4,7 +4,7 @@
 > 每个插件都标明 **出处（GitHub 仓库）**、**用处** 与 **安装方式**，并记录实测中踩过的坑与修复方案。
 
 - **环境**：Windows 11 · `@deepseek-ai/dsh@0.1.0-rc.6` · Node.js 24 · pnpm 11
-- **当前生效插件**：**21 个**（15 bundle + 6 手动注册）
+- **当前生效插件**：**22 个**（16 bundle + 6 手动注册）
 - **验证方式**：每个新增插件均在临时端口（3099）起完整实例做 boot 实测，确认「启动干净」后才保留
 - **最后验证**：2026-08-14
 - **免责声明**：本仓库只做推荐与踩坑记录，各插件版权与许可归原作者；社区插件质量参差，安装前请自查源码与权限
@@ -29,7 +29,7 @@ dsh plugin --profile web add "github:owner/repo"
 
 ---
 
-## 📋 插件清单（21 个）
+## 📋 插件清单（22 个）
 
 ### 一、视觉 · 给纯文本模型装眼睛
 
@@ -44,6 +44,7 @@ dsh plugin --profile web add "github:owner/repo"
 |---|---|---|
 | **dsh-memory-evolve** | [csyangwen/dsh-memory-evolve](https://github.com/csyangwen/dsh-memory-evolve) | 五轨长期记忆（用户档案/全局事实/项目关键记忆/项目日志/每日日志）+ 后台自我进化 + 四轨待办 + 技能管理 + 会话广播 + 提示词库。换会话不丢上下文，「越用越懂你」 |
 | **dsh-context-doctor** | [Zhenyu98/dsh-context-doctor](https://github.com/Zhenyu98/dsh-context-doctor) | 上下文注入审计：统计 AGENTS.md 指令链/技能目录/工具 schema 的 token 成本，检测重复与冲突，给出裁剪建议（Web 圆环面板 + `context_audit` 工具） |
+| **dsh-context** | [bowenliang123/dsh-context](https://github.com/bowenliang123/dsh-context) | 上下文洞察面板：一眼看清模型上下文窗口的组成与变化——构成对照窗口大小、按请求历史趋势、压缩/注入事件、消息级 token 统计（Chat/Trajectory 旁新增 Context 标签页） |
 
 ### 三、输入 · 编辑
 
